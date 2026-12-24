@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário, Gisele! ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #f8b8d0;
+  --dark-pink: #d86b99;
+  --light-pink: #fff0f6;
+  --purple: #d9c4f3;
+  --dark-purple: #9672c7;
+  --white: #ffffff;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #fff0f6, #f8eaff, #fff5f8);
+  font-family: 'DM Sans', sans-serif;
+  color: #855c78;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 25px 20px 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  animation: appear 0.8s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.small-text {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #c28aa9;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: var(--dark-pink);
+  font-size: clamp(30px, 9vw, 44px);
+  font-weight: normal;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-family: 'Pacifico', cursive;
+  color: var(--dark-pink);
+  font-weight: normal;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.subtitle {
+  margin: 10px auto 25px;
+  max-width: 330px;
+}
+
+.illustration {
+  font-size: 85px;
+  margin: 25px 0;
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.main-button {
+  background: linear-gradient(135deg, #f5a9c8, #d8b9f2);
+  color: white;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px #e8b5d566;
+  transition: 0.3s;
+  margin-top: 20px;
+}
+
+.main-button:active {
+  transform: scale(0.95);
+}
+
+.secondary-button {
+  background: #ffffffaa;
+  color: #bd7fa2;
+  border: 1px solid #f3c9df;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.decorations {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* BALÕES */
+
+.balloon-area {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 10px;
+  margin: 35px 0;
+}
+
+.balloon {
+  position: relative;
+  font-size: 65px;
+  background: transparent;
+  animation: balloonFloat 2.5s ease-in-out infinite;
+  transition: 0.3s;
+}
+
+.balloon:nth-child(2n) {
+  animation-delay: 0.5s;
+}
+
+.balloon:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+@keyframes balloonFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+.balloon.popped {
+  animation: pop 0.3s forwards;
+  pointer-events: none;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+.balloon-message {
+  display: none;
+  grid-column: span 3;
+  background: white;
+  border: 1px solid #f5d2e4;
+  border-radius: 20px;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #b76e95;
+  box-shadow: 0 5px 20px #e9c3d544;
+  animation: appear 0.5s ease;
+}
+
+.balloon-message.show {
+  display: block;
+}
+
+/* PRESENTE */
+
+.gift-box {
+  font-size: 125px;
+  display: block;
+  margin: 30px auto;
+  background: transparent;
+  transition: 0.3s;
+  animation: floating 3s infinite;
+}
+
+.gift-box:active {
+  transform: scale(0.9);
+}
+
+.gift-message {
+  display: none;
+  background: white;
+  border-radius: 24px;
+  padding: 25px 20px;
+  border: 1px solid #f4c8df;
+  box-shadow: 0 8px 25px #e6bad444;
+  line-height: 2;
+  animation: appear 0.8s ease;
+}
+
+.gift-message.show {
+  display: block;
+}
+
+.gift-message h2 {
+  font-size: 25px;
+}
+
+/* BOLO */
+
+.cake {
+  font-size: 110px;
+  background: transparent;
+  display: block;
+  margin: 25px auto;
+  animation: floating 3s infinite;
+}
+
+.cake-text {
+  display: none;
+  margin: 20px 0;
+  background: #ffffffcc;
+  border-radius: 20px;
+  padding: 20px;
+  line-height: 1.9;
+}
+
+.cake-text.show {
+  display: block;
+}
+
+/* DECLARAÇÃO */
+
+.letter {
+  background: #fffdfd;
+  padding: 28px 23px;
+  border-radius: 25px;
+  border: 1px solid #f3d5e6;
+  box-shadow: 0 8px 30px #eac5dd55;
+  text-align: left;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.letter p {
+  margin-bottom: 15px;
+}
+
+.signature {
+  font-family: 'Pacifico', cursive;
+  font-size: 23px;
+  color: var(--dark-pink);
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* CORAÇÕES */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: heartUp 5s linear forwards;
+  z-index: 10;
+}
+
+@keyframes heartUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 40px;
+  font-size: 12px;
+  color: #c99bb6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- TELA 1 -->
+
+<section class="screen active" id="screen1">
+
+  <div class="decorations">♡ 🎀 ♡</div>
+
+  <p class="small-text">uma surpresa especial</p>
+
+  <h1>Feliz Aniversário,<br>Gisele!</h1>
+
+  <div class="illustration">🎂</div>
+
+  <p class="subtitle">
+    Hoje é um dia muito especial, porque é o dia
+    de celebrar uma pessoa que merece todas
+    as coisas lindas do mundo.
+  </p>
+
+  <p>
+    Preparei uma pequena surpresa para você...
+  </p>
+
+  <button class="main-button" onclick="nextScreen(2)">
+    Começar a surpresa ♡
+  </button>
+
+  <div class="footer">feito com carinho, da sua irmã para você</div>
+
+</section>
+
+
+<!-- TELA 2 -->
+
+<section class="screen" id="screen2">
+
+  <p class="small-text">primeira surpresa</p>
+
+  <h2>Vamos estourar<br>alguns balões?</h2>
+
+  <p class="subtitle">
+    Cada balão guarda uma coisinha que
+    eu gostaria que você nunca esquecesse.
+  </p>
+
+  <div class="balloon-area">
+
+    <button class="balloon" onclick="popBalloon(this, 0)">🎈</button>
+    <button class="balloon" onclick="popBalloon(this, 1)">🎈</button>
+    <button class="balloon" onclick="popBalloon(this, 2)">🎈</button>
+    <button class="balloon" onclick="popBalloon(this, 3)">🎈</button>
+    <button class="balloon" onclick="popBalloon(this, 4)">🎈</button>
+    <button class="balloon" onclick="popBalloon(this, 5)">🎈</button>
+
+    <div class="balloon-message" id="balloonMessage"></div>
+
+  </div>
+
+  <p id="balloonCounter" style="font-size:13px;">
+    Você ainda tem 6 balões para estourar ♡
+  </p>
+
+  <button class="main-button" id="balloonNext" onclick="nextScreen(3)" style="display:none;">
+    Tem mais uma surpresa...
+  </button>
+
+</section>
+
+
+<!-- TELA 3 -->
+
+<section class="screen" id="screen3">
+
+  <p class="small-text">um presentinho</p>
+
+  <h2>Esse presente<br>é todinho seu!</h2>
+
+  <p class="subtitle">
+    Toque na caixinha para descobrir
+    o que eu preparei.
+  </p>
+
+  <button class="gift-box" onclick="openGift()" id="giftBox">
+    🎁
+  </button>
+
+  <div class="gift-message" id="giftMessage">
+
+    <h2>Surpresa! ♡</h2>
+
+    <p>
+      Se eu pudesse te dar qualquer coisa
+      neste mundo, te daria a certeza de
+      enxergar a mulher maravilhosa que
+      você é.
+    </p>
+
+    <p>
+      Você é forte, linda, batalhadora,
+      generosa e tem um coração enorme.
+      Nunca deixe de reconhecer o seu valor.
+    </p>
+
+    <p>
+      E sabe o que é ainda mais bonito?
+      Ver tudo isso florescer também na
+      mãe fantástica que você se tornou.
+    </p>
+
+    <p>
+      Você merece ser celebrada hoje
+      e em todos os outros dias.
+    </p>
+
+  </div>
+
+  <button class="main-button" id="giftNext" onclick="nextScreen(4)" style="display:none;">
+    Vamos fazer um pedido? ♡
+  </button>
+
+</section>
+
+
+<!-- TELA 4 -->
+
+<section class="screen" id="screen4">
+
+  <p class="small-text">seu momento especial</p>
+
+  <h2>Faça um pedido! ✨</h2>
+
+  <p class="subtitle">
+    Feche os olhos por um instante,
+    pense em algo que seu coração deseja
+    e toque no bolinho.
+  </p>
+
+  <button class="cake" onclick="makeWish()" id="cake">
+    🎂
+  </button>
+
+  <div class="cake-text" id="cakeText">
+
+    <h2>Que seu desejo se realize! ♡</h2>
+
+    <p>
+      Que este novo ciclo seja cheio de saúde,
+      amor, tranquilidade, conquistas e
+      momentos que façam seu coração sorrir.
+    </p>
+
+    <p>
+      Que nunca faltem motivos para você
+      se sentir feliz, amada e orgulhosa
+      da sua própria história.
+    </p>
+
+  </div>
+
+  <button class="main-button" id="cakeNext" onclick="nextScreen(5)" style="display:none;">
+    Uma última mensagem...
+  </button>
+
+</section>
+
+
+<!-- TELA 5 -->
+
+<section class="screen" id="screen5">
+
+  <div class="decorations">💗 🌷 💗</div>
+
+  <p class="small-text">de coração</p>
+
+  <h1>Para minha irmã</h1>
+
+  <div class="letter">
+
+    <p>
+      Gisele,
+    </p>
+
+    <p>
+      Feliz aniversário! ♡
+    </p>
+
+    <p>
+      Hoje eu quero te lembrar de uma coisa:
+      você é uma mulher incrível. Sempre foi.
+      Uma mulher linda, batalhadora,
+      prestativa, forte e que tem tantas
+      qualidades que às vezes nem percebe.
+    </p>
+
+    <p>
+      Mas ver você se tornar mãe fez com que
+      eu te admirasse ainda mais. Você já era
+      maravilhosa, e agora é também uma mãe
+      fantástica. É lindo ver o amor, o cuidado
+      e a dedicação que você coloca nesse papel.
+    </p>
+
+    <p>
+      Eu sei que nem sempre consigo demonstrar
+      o que sinto da maneira mais fácil.
+      Às vezes, as palavras e os gestos de
+      carinho não saem como eu gostaria.
+      Mas isso nunca significa que você
+      seja menos importante para mim.
+    </p>
+
+    <p>
+      Tenho muito orgulho da mulher que você é,
+      da sua força, da sua história e da mãe
+      maravilhosa que você se tornou.
+    </p>
+
+    <p>
+      Neste aniversário, desejo que a vida
+      te devolva todo o bem que você faz.
+      Que você também seja cuidada, acolhida,
+      valorizada e amada. Que tenha dias leves,
+      sonhos realizados e muitos motivos
+      para sorrir.
+    </p>
+
+    <p>
+      Nunca se esqueça de que você merece
+      todas as coisas boas deste mundo.
+      E que, mesmo quando eu não souber
+      demonstrar, meu carinho e minha
+      admiração por você estão aqui.
+    </p>
+
+    <p>
+      Feliz aniversário, minha irmã!
+      Que seus 39 anos sejam o início de
+      uma fase ainda mais linda da sua vida.
+    </p>
+
+    <p class="signature">
+      Eu te amo. ♡
+    </p>
+
+  </div>
+
+  <button class="main-button" onclick="finalSurprise()">
+    Mais uma coisinha... 💗
+  </button>
+
+  <div id="finalMessage" style="display:none; margin-top:30px;">
+
+    <h2>Você é muito especial!</h2>
+
+    <div class="illustration">💖</div>
+
+    <p>
+      Feliz aniversário, Gisele!
+      <br>
+      Com todo o carinho do mundo,
+      da sua irmã.
+    </p>
+
+    <p style="margin-top:20px; font-size:30px;">
+      💗 🎀 💗
+    </p>
+
+  </div>
+
+</section>
+
+</div>
+
+
+<script>
+
+let popped = 0;
+let giftOpened = false;
+let wishMade = false;
+
+const balloonMessages = [
+  "Você é uma mulher linda, por dentro e por fora. ♡",
+  "Sua força e sua determinação são admiráveis.",
+  "Você tem um coração enorme e está sempre disposta a ajudar.",
+  "Você é uma irmã maravilhosa e uma pessoa muito especial.",
+  "Você é uma mãe fantástica. Seu amor faz toda a diferença.",
+  "Nunca duvide do quanto você é importante e merece ser feliz."
+];
+
+const balloonColors = [
+  "🎈", "🎈", "🎈", "🎈", "🎈", "🎈"
+];
+
+function nextScreen(number) {
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById("screen" + number).classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  createHearts(8);
+}
+
+function popBalloon(button, index) {
+
+  if (button.classList.contains("popped")) return;
+
+  button.classList.add("popped");
+
+  popped++;
+
+  const messageBox = document.getElementById("balloonMessage");
+
+  messageBox.innerHTML = "💗 " + balloonMessages[index];
+
+  messageBox.classList.remove("show");
+
+  setTimeout(() => {
+    messageBox.classList.add("show");
+  }, 100);
+
+  const remaining = 6 - popped;
+
+  document.getElementById("balloonCounter").innerText =
+    remaining > 0
+    ? "Você ainda tem " + remaining + " balão(ões) para estourar ♡"
+    : "Você estourou todos os balões! ♡";
+
+  if (popped === 6) {
+
+    document.getElementById("balloonNext").style.display = "inline-block";
+
+    createHearts(20);
+
+  }
+
+}
+
+function openGift() {
+
+  if (giftOpened) return;
+
+  giftOpened = true;
+
+  document.getElementById("giftBox").innerHTML = "💝";
+
+  document.getElementById("giftMessage").classList.add("show");
+
+  document.getElementById("giftNext").style.display = "inline-block";
+
+  createHearts(25);
+
+}
+
+function makeWish() {
+
+  if (wishMade) return;
+
+  wishMade = true;
+
+  document.getElementById("cake").innerHTML = "🕯️";
+
+  document.getElementById("cakeText").classList.add("show");
+
+  document.getElementById("cakeNext").style.display = "inline-block";
+
+  createHearts(30);
+
+}
+
+function finalSurprise() {
+
+  document.getElementById("finalMessage").style.display = "block";
+
+  createHearts(50);
+
+  document.getElementById("finalMessage").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+}
+
+function createHearts(amount) {
+
+  const hearts = ["💗", "💕", "💖", "♡", "🌸"];
+
+  for (let i = 0; i < amount; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
